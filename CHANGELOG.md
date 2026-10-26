@@ -4,6 +4,9 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+### Removed
+- The `check-paper` skill (paper-review checklist and bundled preprint template), retired in favor of a different approach.
+
 ## [0.14.0] - 2026-10-09
 
 ### Added
