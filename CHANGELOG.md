@@ -4,6 +4,11 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-11-28
+
+### Changed
+- `blog-about`: the site guide notes the new figure height cap (`min(30rem, 70vh)`), which keeps wide charts at full width and shrinks square or tall figures in proportion.
+
 ## [0.15.0] - 2026-11-28
 
 ### Added
