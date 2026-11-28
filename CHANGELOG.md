@@ -4,6 +4,15 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-28
+
+### Added
+- **`blog-about`**: writes a blog post about one of Aryan's papers for aryan-cs.github.io, previews it locally, and publishes it on request.
+  - **Format:** a five-to-eight-minute narrative lesson for a curious high-school reader. One picture (an analogy or scenario) runs through the whole post, with guiding-question headings, one or two pause-and-predict `<details>` reveals, three to five key numbers, and one to three figures. The prose follows close readings of Anthropic's Alignment Science blog and *Studying AI Welfare Empirically*.
+  - **Workflow:** read the whole paper, audit it for internal inconsistencies and for claims about other systems (checked against primary sources such as model configs), plan the one story, draft, render or crop figures, lint, preview, and hand over the list of paper fixes. When asked to publish, it pushes to `master` and checks the Pages deploy.
+  - **Site conventions:** question titles, `written_by` set to the model actually writing, `paper_url`/`code_url`/`project_url` printed under the byline, an `excerpt` for the Blog list, a tl;dr box, three topic tags (never "Research"), "the paper" rather than "our paper", and no em dashes.
+  - **`scripts/lint_post.py`:** enforces those rules and the read-time budget, flags retired voice markers and body link rows, and prints every number for checking against the paper.
+
 ### Removed
 - The `check-paper` skill (paper-review checklist and bundled preprint template), retired in favor of a different approach.
 
