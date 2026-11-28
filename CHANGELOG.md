@@ -4,6 +4,11 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-11-28
+
+### Changed
+- `blog-about`: the site guide notes the caption width cap (`min(75%, 70ch)`, about 85 characters a line).
+
 ## [0.15.1] - 2026-11-28
 
 ### Changed
