@@ -4,6 +4,14 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-06
+
+### Added
+- **`ipe-migration`**: discovers and imports prior conversation threads for the current project across Claude Code, Codex, Cursor, and Antigravity.
+  - **Discovery:** `scripts/migrate_conv.py scan` lists only IDEs with matching threads, sorted most recent to least recent with ties broken by largest size, using a single global numbering (`1`, `1, 3`, `5-10`, `all`) and filtering out Codex subagent/exec noise.
+  - **Antigravity import:** creates clean thread(s) inside `$ANTIGRAVITY_PROJECT_ID` with original thread titles, extracted Markdown transcripts, project `memory/` files, and recent-exchange recaps, then deletes the temporary import chat (`--delete-self`) so migration chatter never pollutes context.
+  - **CLI harness transfers:** wraps `smigrate` (`xhluca/session-migrate`) for native scrollable transfers across Claude Code, Codex, and Cursor (preserving Codex thread titles in `session_index.jsonl`), and exports Antigravity's documented `transcript.jsonl` to Claude/Codex.
+
 ## [0.15.2] - 2026-11-28
 
 ### Changed
