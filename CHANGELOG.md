@@ -4,6 +4,11 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-06
+
+### Fixed
+- `ipe-migration`: render numbered thread items as nested Markdown bullets (`- **3.** ...`) instead of bare `3.` ordered-list items, which CommonMark collapses into the parent `- Codex` line whenever a nested list doesn't start at `1.`.
+
 ## [0.16.0] - 2026-12-06
 
 ### Added

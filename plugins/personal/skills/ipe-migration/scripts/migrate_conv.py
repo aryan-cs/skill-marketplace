@@ -521,14 +521,14 @@ def cmd_scan(args: argparse.Namespace) -> int:
         print(f"No prior IDE conversations found for `{project_name}` ({cwd}).")
         return 0
 
-    print(f"- {project_name}")
+    print(f"- **{project_name}**")
     for ide_label, items in groups:
-        print(f"  - {ide_label}")
+        print(f"  - **{ide_label}**")
         for it in items:
             it["index"] = idx
             flat.append(it)
             print(
-                f"    {idx}. {it['title']} (`{it['short_id']}` — "
+                f"    - **{idx}.** {it['title']} (`{it['short_id']}` — "
                 f"{human_size(it['bytes'])}, {human_date(it['mtime'])})"
             )
             idx += 1
