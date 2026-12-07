@@ -4,6 +4,11 @@ All notable changes to the `personal` plugin are recorded here. This project fol
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-06
+
+### Changed
+- `uiuc-icrn`: explicitly require headless-first operation—prefer direct JupyterHub API checks/spawns and background terminals, and use a headless browser rather than opening a visible Chrome window whenever browser sign-in is needed while the user is on the Mac.
+
 ## [0.16.1] - 2026-12-06
 
 ### Fixed

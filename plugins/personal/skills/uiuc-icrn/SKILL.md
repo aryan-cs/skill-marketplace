@@ -14,7 +14,8 @@ Require a private configuration and separate private Jupyter token file before c
 ## Choose the shortest path
 
 - For commands, files, processes, logs, or GPU work, run `scripts/icrn_project_terminal.sh`. It derives the current project, operates its same-named remote directory directly in the background, and reuses one private Jupyter terminal for sequential commands in the current agent task. It does not use SSH, the keyboard, pointer, visible screen, or browser remote debugging.
-- Compute instances last at most 24 hours but can be restarted indefinitely. If the configured instance is stopped, expired, incorrectly configured, or unavailable, run `scripts/open_icrn.sh --run`, wait for the configured VS Code workbench, then resume the original operation. The launcher closes only the Chrome window it created; the server remains available to the background terminal.
+- **Prefer headless paths — never pop up a visible Chrome window while the user is using the Mac.** First check Hub reachability and spawn a stopped server directly via the JupyterHub REST API (`POST /hub/api/users/<configured-user>/server` using the configured private Jupyter token file and configured `profile`/`image`/`resource` options, never printing the token). Only invoke a browser flow when the Hub token itself is missing or rejected (HTTP 403), and whenever a browser is needed, run Chrome in headless mode (e.g., headless Playwright) rather than opening a visible Chrome window on the user's screen unless explicitly requested.
+- Compute instances last at most 24 hours but can be restarted indefinitely. If the Hub API spawn cannot be used (e.g., the token expired), run `scripts/open_icrn.sh --run` (or a headless browser flow when available), wait for the configured VS Code workbench, then resume the original operation. The launcher closes only the Chrome window it created; the server remains available to the background terminal.
 - For visual inspection, run `scripts/capture_icrn_window.sh OUTPUT.png`, then inspect that image. It captures the matching Chrome window itself even when another window is frontmost; never substitute a desktop screenshot.
 
 Read only the reference relevant to the work:
@@ -34,6 +35,7 @@ Read only the reference relevant to the work:
 5. If a stage fails, inspect the exact ICRN window and sanitized command error, repair or retry the failing stage, and continue the original task. Do not hand routine sign-in, startup, terminal, or recovery steps back to the user.
 6. Verify the requested result independently: check file bytes, process state, exit status, job logs, GPU state, or the loaded VS Code workbench as appropriate.
 7. In a `finally`-equivalent cleanup step, close the task-scoped terminal and report any cleanup uncertainty. Never expose the Jupyter token, browser cookies, password, private configuration, or unrelated Chrome content.
+8. Never interrupt the user's screen or open a visible Chrome window while the user is working on the Mac. Use the direct JupyterHub API (with the configured private token file) and the background terminal first; if browser sign-in is unavoidable, use a headless browser rather than popping up a visible Chrome window unless the user explicitly asks for one.
 
 ## Packaged entrypoints
 
